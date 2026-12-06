@@ -44,7 +44,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         initComponents();
 
         var dbox = new DialogueBox();
-        VentreRefresh.addActionListener(this::VentreRefreshActionPerformed);
+        VentreRefresh.addActionListener(this::VenteRefreshActionPerformed);
         VenteConfirm.addActionListener(this::VenteConfirmActionPerformed);
         VenteCancel.addActionListener(this::VenteCancelActionPerformed);
         CategoryRefreshCat.addActionListener(this::CategoryRefreshCatActionPerformed);
@@ -792,7 +792,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
 
     private void VentesAncestorMoved(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_VentesAncestorMoved
         // TODO add your handling code here:
-        VentreRefreshActionPerformed(null);
+        VenteRefreshActionPerformed(null);
     }//GEN-LAST:event_VentesAncestorMoved
 
     private void VenteAddProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteAddProdActionPerformed
@@ -880,13 +880,13 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             dao.enregistrerVente(idClient, panierVente);
             panierVente.clear();
             VenteModeleListProd.setRowCount(0);
-            VentreRefreshActionPerformed(evt);
+            VenteRefreshActionPerformed(evt);
             JOptionPane.showMessageDialog(this, "Vente enregistrée avec succès.");
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur validation vente : " + ex.getMessage());
         }
     }//GEN-LAST:event_VenteConfirmActionPerformed
-    private void VentreRefreshActionPerformed(java.awt.event.ActionEvent evt) {
+    private void VenteRefreshActionPerformed(java.awt.event.ActionEvent evt) {
         try {
             modeleVentes.setRowCount(0);
             for (Object[] row : dao.getVentes()) {
