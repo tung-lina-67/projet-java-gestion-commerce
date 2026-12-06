@@ -4,8 +4,10 @@
  */
 package ma.ac.uir.commerce.ui;
 
-import javax.swing.JPanel;
+import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 import javax.swing.JTabbedPane;
+import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -18,20 +20,30 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
      * Creates new form CommerceDesignFrame
      */
     public CommerceDesignFrame() {
+        // Init for Ventes tab
         this.modeleVentes = new DefaultTableModel(new String[]{"ID", "Date", "ID Client", "Total"}, 0);
-        this.modeleListProd = new DefaultTableModel(new String[]{"ID", "Nom Prod", "Quant", "Prix"}, 0);
+        this.VenteModeleListProd = new DefaultTableModel(new String[]{"ID", "Nom Prod", "Quant", "Prix"}, 0);
         this.jTabbedPane = new JTabbedPane();
         this.Ventes = new Ventes();
+        // Init for Catégorie
+        this.CategoriesTableModel = new DefaultTableModel(new String[]{"ID", "Désignation", "Description"}, 0);
+        //Init Produit
+        this.ProduitTableModel = new DefaultTableModel(new String[]{"ID", "Désignation", "Prix", "Stock", "Catégorie"}, 0);
+        //Init Clients
+        this.ClientsTableModel = new DefaultTableModel(new String[]{"ID", "Nom", "Téléphone", "E-mail"}, 0);
+        //Init Bilan
+        this.BilanTableModel = new DefaultTableModel(new String[]{"Produit", "Prix unitaire", "Quantité vendue", "Prix Total"}, 0);
         
-        /*jTabbedPane.addTab("Catégories", creerPanelCategories());
-        jTabbedPane.addTab("Produits", creerPanelProduits());
-        jTabbedPane.addTab("Clients", creerPanelClients());
-        jTabbedPane.addTab("Ventes", VentesTab);
-        jTabbedPane.addTab("Vebdbd", ajfnnjvf);
-
-        jTabbedPane.addTab("Utilisateurs", creerPanelUtilisateurs());
-        jTabbedPane.addTab("Bilan mensuel", creerPanelBilan());*/
+        // Init for Utilisateurs
+        this.UserTableModel = new DefaultTableModel(new String[]{"ID", "Date", "ID Client", "Total"}, 0);
+        
+        // Init for Catégories
+        // Init for Produits
+        // Init for Clients
+        // Init for Bilan mensuel
         initComponents();
+        
+        var dbox = new DialogueBox();
     }
 
     /**
@@ -47,23 +59,87 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         Ventes = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        TableVentes = new javax.swing.JTable();
+        VentesTable = new javax.swing.JTable();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        ProdList = new javax.swing.JTable();
-        ClientCombo = new javax.swing.JComboBox<>();
-        ProductCombo = new javax.swing.JComboBox<>();
+        VenteProdList = new javax.swing.JTable();
+        VenteClientCombo = new javax.swing.JComboBox<>();
+        VenteProductCombo = new javax.swing.JComboBox<>();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        QuantitySpinner = new javax.swing.JSpinner();
+        VenteQuantitySpinner = new javax.swing.JSpinner();
         jLabel3 = new javax.swing.JLabel();
-        RemProd = new javax.swing.JButton();
-        AddProd = new javax.swing.JButton();
+        VenteRemProd = new javax.swing.JButton();
+        VenteAddProd = new javax.swing.JButton();
+        VentreRefresh = new javax.swing.JButton();
         bottomleftButtons = new javax.swing.JPanel();
-        Cancel = new javax.swing.JButton();
-        Confirm = new javax.swing.JButton();
+        VenteCancel = new javax.swing.JButton();
+        VenteConfirm = new javax.swing.JButton();
         jPanel4 = new javax.swing.JPanel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        UsersTable = new javax.swing.JTable();
+        jPanel5 = new javax.swing.JPanel();
+        UsersAdd = new javax.swing.JButton();
+        UsersRefresh = new javax.swing.JButton();
+        UsersUsernameField = new javax.swing.JTextField();
+        UsersPasswordField = new javax.swing.JPasswordField();
+        Produit = new javax.swing.JPanel();
+        jScrollPane5 = new javax.swing.JScrollPane();
+        ProduitTable = new javax.swing.JTable();
+        jPanel10 = new javax.swing.JPanel();
+        jPanel13 = new javax.swing.JPanel();
+        jLabel4 = new javax.swing.JLabel();
+        ProduitDesignationField = new javax.swing.JTextField();
+        ProductPriceSpinner = new javax.swing.JSpinner();
+        ProductStockSpinner = new javax.swing.JSpinner();
+        ProductCategoryCombo = new javax.swing.JComboBox<>();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel7 = new javax.swing.JLabel();
+        ProductAddProduct = new javax.swing.JButton();
+        ProductRemoveProduct = new javax.swing.JButton();
+        ProductModifyProduct = new javax.swing.JButton();
+        ProductRefresh = new javax.swing.JButton();
+        jPanel7 = new javax.swing.JPanel();
+        jScrollPane8 = new javax.swing.JScrollPane();
+        ClientTable = new javax.swing.JTable();
+        jPanel12 = new javax.swing.JPanel();
+        jPanel16 = new javax.swing.JPanel();
+        ClientsRefresh = new javax.swing.JButton();
+        ClientsModifyClient = new javax.swing.JButton();
+        ClientsRemoveClient = new javax.swing.JButton();
+        ClientsAddClient = new javax.swing.JButton();
+        jLabel17 = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jLabel19 = new javax.swing.JLabel();
+        ClientsNameField = new javax.swing.JTextField();
+        ClientsPhoneField = new javax.swing.JTextField();
+        ClientsEmailField = new javax.swing.JTextField();
+        CategoryTab = new javax.swing.JPanel();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        CategorieTable = new javax.swing.JTable();
+        jPanel9 = new javax.swing.JPanel();
+        jPanel15 = new javax.swing.JPanel();
+        jLabel10 = new javax.swing.JLabel();
+        CategorieDesignationField = new javax.swing.JTextField();
+        jLabel11 = new javax.swing.JLabel();
+        jScrollPane4 = new javax.swing.JScrollPane();
+        CategorieDescriptionTextArea = new javax.swing.JTextArea();
+        CategoryAddCat = new javax.swing.JButton();
+        CategoryRemoveCat = new javax.swing.JButton();
+        CategoryModifyCat = new javax.swing.JButton();
+        CategoryRefreshCat = new javax.swing.JButton();
+        BilanTab = new javax.swing.JPanel();
+        jScrollPane6 = new javax.swing.JScrollPane();
+        BilanTable = new javax.swing.JTable();
+        jPanel8 = new javax.swing.JPanel();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        BilanYearSpinner = new javax.swing.JSpinner();
+        jLabel9 = new javax.swing.JLabel();
+        BilanMonthSpinner = new javax.swing.JSpinner();
+        BilanGenerate = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new javax.swing.BoxLayout(getContentPane(), javax.swing.BoxLayout.LINE_AXIS));
@@ -81,53 +157,56 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
 
         jPanel1.setLayout(new javax.swing.BoxLayout(jPanel1, javax.swing.BoxLayout.LINE_AXIS));
 
-        TableVentes.setModel(modeleVentes);
-        TableVentes.setShowHorizontalLines(true);
-        TableVentes.setShowVerticalLines(true);
-        jScrollPane1.setViewportView(TableVentes);
+        VentesTable.setModel(modeleVentes);
+        VentesTable.setShowHorizontalLines(true);
+        VentesTable.setShowVerticalLines(true);
+        jScrollPane1.setViewportView(VentesTable);
 
         jPanel1.add(jScrollPane1);
 
-        ProdList.setModel(modeleListProd);
-        jScrollPane2.setViewportView(ProdList);
+        VenteProdList.setModel(VenteModeleListProd);
+        jScrollPane2.setViewportView(VenteProdList);
 
-        ClientCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        VenteClientCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
-        ProductCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+        VenteProductCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
 
         jLabel1.setText("Client");
 
         jLabel2.setText("Product");
 
-        QuantitySpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
+        VenteQuantitySpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 99, 1));
 
         jLabel3.setText("Quantity");
 
-        RemProd.setText("Enlever de la liste");
-        RemProd.addActionListener(new java.awt.event.ActionListener() {
+        VenteRemProd.setText("Enlever de la liste");
+        VenteRemProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                RemProdActionPerformed(evt);
+                VenteRemProdActionPerformed(evt);
             }
         });
 
-        AddProd.setText("Ajouter produit");
-        AddProd.addActionListener(new java.awt.event.ActionListener() {
+        VenteAddProd.setText("Ajouter produit");
+        VenteAddProd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                AddProdActionPerformed(evt);
+                VenteAddProdActionPerformed(evt);
             }
         });
+
+        VentreRefresh.setText("Rafréchire list de ventes");
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
         jPanel3Layout.setHorizontalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel3Layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(VentreRefresh, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
                         .addGap(1, 1, 1)
                         .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -135,19 +214,19 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
                             .addComponent(jLabel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                         .addGap(0, 0, Short.MAX_VALUE)
                         .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(ProductCombo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(ClientCombo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(QuantitySpinner, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel3Layout.createSequentialGroup()
-                        .addComponent(AddProd, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(VenteProductCombo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(VenteClientCombo, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 230, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(VenteQuantitySpinner, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, jPanel3Layout.createSequentialGroup()
+                        .addComponent(VenteAddProd, javax.swing.GroupLayout.PREFERRED_SIZE, 146, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(RemProd, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addComponent(VenteRemProd, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap())
         );
 
-        jPanel3Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {AddProd, RemProd});
+        jPanel3Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {VenteAddProd, VenteRemProd});
 
-        jPanel3Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {ClientCombo, ProductCombo, QuantitySpinner});
+        jPanel3Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {VenteClientCombo, VenteProductCombo, VenteQuantitySpinner});
 
         jPanel3Layout.setVerticalGroup(
             jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -156,26 +235,32 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
                 .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 165, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ClientCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VenteClientCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel1))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(ProductCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VenteProductCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel2))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(QuantitySpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VenteQuantitySpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(RemProd)
-                    .addComponent(AddProd))
+                .addGroup(jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(VenteAddProd, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(VenteRemProd, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(VentreRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 56, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
-        Cancel.setText("Annuler");
+        jPanel3Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {VenteAddProd, VenteRemProd, VentreRefresh});
 
-        Confirm.setText("Ajouter vente");
+        VenteRemProd.getAccessibleContext().setAccessibleName("<html>\nEnlever<br>\nde la liste\n</html");
+
+        VenteCancel.setText("Annuler");
+
+        VenteConfirm.setText("Ajouter vente");
 
         javax.swing.GroupLayout bottomleftButtonsLayout = new javax.swing.GroupLayout(bottomleftButtons);
         bottomleftButtons.setLayout(bottomleftButtonsLayout);
@@ -183,21 +268,21 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             bottomleftButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, bottomleftButtonsLayout.createSequentialGroup()
                 .addContainerGap(10, Short.MAX_VALUE)
-                .addComponent(Cancel, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(VenteCancel, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(Confirm, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(VenteConfirm, javax.swing.GroupLayout.PREFERRED_SIZE, 148, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        bottomleftButtonsLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {Cancel, Confirm});
+        bottomleftButtonsLayout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {VenteCancel, VenteConfirm});
 
         bottomleftButtonsLayout.setVerticalGroup(
             bottomleftButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(bottomleftButtonsLayout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(bottomleftButtonsLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(Confirm, javax.swing.GroupLayout.DEFAULT_SIZE, 96, Short.MAX_VALUE)
-                    .addComponent(Cancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(VenteConfirm, javax.swing.GroupLayout.DEFAULT_SIZE, 96, Short.MAX_VALUE)
+                    .addComponent(VenteCancel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
 
@@ -217,7 +302,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 78, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 42, Short.MAX_VALUE)
                 .addComponent(bottomleftButtons, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
@@ -228,9 +313,453 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         jTabbedPane.addTab("Ventes", Ventes);
 
         jPanel4.setLayout(new javax.swing.BoxLayout(jPanel4, javax.swing.BoxLayout.LINE_AXIS));
+
+        UsersTable.setModel(UserTableModel);
+        jScrollPane3.setViewportView(UsersTable);
+
+        jPanel4.add(jScrollPane3);
+
+        UsersAdd.setText("Ajouter Utilisateur");
+        UsersAdd.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UsersAddActionPerformed(evt);
+            }
+        });
+
+        UsersRefresh.setText("Actualiser");
+        UsersRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                UsersRefreshActionPerformed(evt);
+            }
+        });
+
+        UsersUsernameField.setText("nom utilisateur");
+
+        UsersPasswordField.setText("mot de pass");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(UsersAdd, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 393, Short.MAX_VALUE)
+                    .addComponent(UsersRefresh, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(UsersUsernameField)
+                    .addComponent(UsersPasswordField))
+                .addContainerGap())
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(UsersRefresh, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(UsersUsernameField, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(UsersPasswordField, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(UsersAdd)
+                .addContainerGap(330, Short.MAX_VALUE))
+        );
+
+        jPanel5Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {UsersAdd, UsersRefresh});
+
+        jPanel5Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {UsersPasswordField, UsersUsernameField});
+
+        jPanel4.add(jPanel5);
+
         jTabbedPane.addTab("Utilisateur", jPanel4);
 
+        Produit.setLayout(new javax.swing.BoxLayout(Produit, javax.swing.BoxLayout.LINE_AXIS));
+
+        ProduitTable.setModel(ProduitTableModel);
+        jScrollPane5.setViewportView(ProduitTable);
+
+        Produit.add(jScrollPane5);
+
+        jLabel4.setText("Désignation");
+
+        ProduitDesignationField.setText("nom");
+
+        ProductCategoryCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jLabel5.setText("Prix");
+
+        jLabel6.setText("Stock");
+
+        jLabel7.setText("Catégorie");
+
+        ProductAddProduct.setText("Ajouter");
+
+        ProductRemoveProduct.setText("Supprimer");
+
+        ProductModifyProduct.setText("Modifier");
+
+        ProductRefresh.setText("Actualiser");
+
+        javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
+        jPanel13.setLayout(jPanel13Layout);
+        jPanel13Layout.setHorizontalGroup(
+            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel13Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel13Layout.createSequentialGroup()
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel5)
+                            .addComponent(jLabel6)
+                            .addComponent(jLabel7)
+                            .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(ProductCategoryCombo, 0, 271, Short.MAX_VALUE)
+                            .addComponent(ProductPriceSpinner)
+                            .addComponent(ProductStockSpinner)
+                            .addComponent(ProduitDesignationField)))
+                    .addGroup(jPanel13Layout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(ProductRefresh, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(ProductModifyProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(ProductRemoveProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(ProductAddProduct, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap())
+        );
+
+        jPanel13Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jLabel4, jLabel5, jLabel6, jLabel7});
+
+        jPanel13Layout.setVerticalGroup(
+            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel13Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(ProduitDesignationField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ProductPriceSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ProductStockSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel6))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ProductCategoryCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel7))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ProductAddProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ProductRemoveProduct, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ProductModifyProduct)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ProductRefresh)
+                .addContainerGap(8, Short.MAX_VALUE))
+        );
+
+        jPanel13Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {ProductAddProduct, ProductModifyProduct, ProductRefresh, ProductRemoveProduct});
+
+        javax.swing.GroupLayout jPanel10Layout = new javax.swing.GroupLayout(jPanel10);
+        jPanel10.setLayout(jPanel10Layout);
+        jPanel10Layout.setHorizontalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel10Layout.setVerticalGroup(
+            jPanel10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel10Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel13, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(278, Short.MAX_VALUE))
+        );
+
+        Produit.add(jPanel10);
+
+        jTabbedPane.addTab("Produit", Produit);
+
+        jPanel7.setLayout(new javax.swing.BoxLayout(jPanel7, javax.swing.BoxLayout.LINE_AXIS));
+
+        ClientTable.setModel(ClientsTableModel);
+        jScrollPane8.setViewportView(ClientTable);
+
+        jPanel7.add(jScrollPane8);
+
+        ClientsRefresh.setText("Actualiser");
+
+        ClientsModifyClient.setText("Modifier");
+
+        ClientsRemoveClient.setText("Supprimer");
+
+        ClientsAddClient.setText("Ajouter");
+
+        jLabel17.setText("Email");
+
+        jLabel18.setText("Telephone");
+
+        jLabel19.setText("Nom");
+
+        ClientsNameField.setText("nom");
+
+        ClientsPhoneField.setText("jTextField1");
+
+        ClientsEmailField.setText("jTextField2");
+
+        javax.swing.GroupLayout jPanel16Layout = new javax.swing.GroupLayout(jPanel16);
+        jPanel16.setLayout(jPanel16Layout);
+        jPanel16Layout.setHorizontalGroup(
+            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel16Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(jPanel16Layout.createSequentialGroup()
+                        .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel17)
+                            .addComponent(jLabel19, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel18, javax.swing.GroupLayout.PREFERRED_SIZE, 103, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(ClientsNameField, javax.swing.GroupLayout.DEFAULT_SIZE, 265, Short.MAX_VALUE)
+                            .addComponent(ClientsPhoneField)
+                            .addComponent(ClientsEmailField))
+                        .addGap(6, 6, 6))
+                    .addGroup(jPanel16Layout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(ClientsRefresh, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE)
+                            .addComponent(ClientsModifyClient, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE)
+                            .addComponent(ClientsRemoveClient, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE)
+                            .addComponent(ClientsAddClient, javax.swing.GroupLayout.DEFAULT_SIZE, 376, Short.MAX_VALUE))))
+                .addContainerGap())
+        );
+        jPanel16Layout.setVerticalGroup(
+            jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel16Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel19)
+                    .addComponent(ClientsNameField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(ClientsPhoneField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel18))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel16Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel17)
+                    .addComponent(ClientsEmailField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(37, 37, 37)
+                .addComponent(ClientsAddClient, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ClientsRemoveClient, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ClientsModifyClient)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(ClientsRefresh)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel16Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {ClientsAddClient, ClientsModifyClient, ClientsRefresh, ClientsRemoveClient});
+
+        javax.swing.GroupLayout jPanel12Layout = new javax.swing.GroupLayout(jPanel12);
+        jPanel12.setLayout(jPanel12Layout);
+        jPanel12Layout.setHorizontalGroup(
+            jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel12Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel16, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel12Layout.setVerticalGroup(
+            jPanel12Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel12Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel16, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(280, Short.MAX_VALUE))
+        );
+
+        jPanel7.add(jPanel12);
+
+        jTabbedPane.addTab("Clients", jPanel7);
+
+        CategoryTab.setToolTipText("");
+        CategoryTab.setLayout(new javax.swing.BoxLayout(CategoryTab, javax.swing.BoxLayout.LINE_AXIS));
+
+        CategorieTable.setModel(CategoriesTableModel);
+        jScrollPane7.setViewportView(CategorieTable);
+
+        CategoryTab.add(jScrollPane7);
+
+        jLabel10.setText("Désignation");
+
+        CategorieDesignationField.setText("nom");
+        CategorieDesignationField.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategorieDesignationFieldActionPerformed(evt);
+            }
+        });
+
+        jLabel11.setText("Description");
+
+        CategorieDescriptionTextArea.setColumns(20);
+        CategorieDescriptionTextArea.setRows(5);
+        jScrollPane4.setViewportView(CategorieDescriptionTextArea);
+
+        CategoryAddCat.setText("Ajouter");
+
+        CategoryRemoveCat.setText("Supprimer");
+
+        CategoryModifyCat.setText("Modifier");
+
+        CategoryRefreshCat.setText("Actualiser");
+
+        javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
+        jPanel15.setLayout(jPanel15Layout);
+        jPanel15Layout.setHorizontalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel15Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel15Layout.createSequentialGroup()
+                        .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel11)
+                            .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(CategorieDesignationField)
+                            .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE)))
+                    .addComponent(CategoryRefreshCat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 381, Short.MAX_VALUE)
+                    .addComponent(CategoryModifyCat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, 381, Short.MAX_VALUE)
+                    .addComponent(CategoryAddCat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(CategoryRemoveCat, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap())
+        );
+        jPanel15Layout.setVerticalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel15Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel10)
+                    .addComponent(CategorieDesignationField, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel11)
+                    .addComponent(jScrollPane4, javax.swing.GroupLayout.PREFERRED_SIZE, 84, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(30, 30, 30)
+                .addComponent(CategoryAddCat, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CategoryRemoveCat, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CategoryModifyCat)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(CategoryRefreshCat, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel15Layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {CategoryAddCat, CategoryModifyCat, CategoryRefreshCat, CategoryRemoveCat});
+
+        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
+        jPanel9.setLayout(jPanel9Layout);
+        jPanel9Layout.setHorizontalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel9Layout.setVerticalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel9Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel15, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(259, Short.MAX_VALUE))
+        );
+
+        CategoryTab.add(jPanel9);
+
+        jTabbedPane.addTab("Catégorie", CategoryTab);
+
+        BilanTab.setLayout(new javax.swing.BoxLayout(BilanTab, javax.swing.BoxLayout.LINE_AXIS));
+
+        BilanTable.setModel(BilanTableModel);
+        jScrollPane6.setViewportView(BilanTable);
+
+        BilanTab.add(jScrollPane6);
+
+        jLabel8.setText("Year");
+
+        BilanYearSpinner.setModel(new javax.swing.SpinnerDateModel(new java.util.Date(1767222000000L), new java.util.Date(0L), null, java.util.Calendar.YEAR));
+
+        jLabel9.setText("Month");
+
+        BilanMonthSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 12, 1));
+
+        BilanGenerate.setText("Générer");
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(BilanGenerate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(jPanel6Layout.createSequentialGroup()
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel9)
+                            .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 18, 18)
+                        .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(BilanMonthSpinner)
+                            .addComponent(BilanYearSpinner))))
+                .addContainerGap())
+        );
+
+        jPanel6Layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jLabel8, jLabel9});
+
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(9, 9, 9)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel8)
+                    .addComponent(BilanYearSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel9)
+                    .addComponent(BilanMonthSpinner, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(BilanGenerate, javax.swing.GroupLayout.DEFAULT_SIZE, 64, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+
+        javax.swing.GroupLayout jPanel8Layout = new javax.swing.GroupLayout(jPanel8);
+        jPanel8.setLayout(jPanel8Layout);
+        jPanel8Layout.setHorizontalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addContainerGap())
+        );
+        jPanel8Layout.setVerticalGroup(
+            jPanel8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel8Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(441, Short.MAX_VALUE))
+        );
+
+        BilanTab.add(jPanel8);
+
+        jTabbedPane.addTab("Bilan", BilanTab);
+
         getContentPane().add(jTabbedPane);
+        jTabbedPane.getAccessibleContext().setAccessibleName("Tabs");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -239,13 +768,25 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_VentesAncestorMoved
 
-    private void RemProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_RemProdActionPerformed
+    private void VenteAddProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteAddProdActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_RemProdActionPerformed
+    }//GEN-LAST:event_VenteAddProdActionPerformed
 
-    private void AddProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_AddProdActionPerformed
+    private void VenteRemProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteRemProdActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_AddProdActionPerformed
+    }//GEN-LAST:event_VenteRemProdActionPerformed
+
+    private void UsersRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsersRefreshActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UsersRefreshActionPerformed
+
+    private void UsersAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsersAddActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_UsersAddActionPerformed
+
+    private void CategorieDesignationFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategorieDesignationFieldActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_CategorieDesignationFieldActionPerformed
 
     /**
      * @param args the command line arguments
@@ -281,29 +822,118 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }
 
     final DefaultTableModel modeleVentes;
-    final DefaultTableModel modeleListProd;
+    final DefaultTableModel VenteModeleListProd;
+    final DefaultTableModel UserTableModel;
+    final DefaultTableModel ClientsTableModel;
+    final DefaultTableModel CategoriesTableModel;
+    final DefaultTableModel BilanTableModel;
+    final DefaultTableModel ProduitTableModel;
+
+    
+
+
+
     
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton AddProd;
-    private javax.swing.JButton Cancel;
-    private javax.swing.JComboBox<String> ClientCombo;
-    private javax.swing.JButton Confirm;
-    private javax.swing.JTable ProdList;
-    private javax.swing.JComboBox<String> ProductCombo;
-    private javax.swing.JSpinner QuantitySpinner;
-    private javax.swing.JButton RemProd;
-    private javax.swing.JTable TableVentes;
+    private javax.swing.JButton BilanGenerate;
+    private javax.swing.JSpinner BilanMonthSpinner;
+    private javax.swing.JPanel BilanTab;
+    private javax.swing.JTable BilanTable;
+    private javax.swing.JSpinner BilanYearSpinner;
+    private javax.swing.JTextArea CategorieDescriptionTextArea;
+    private javax.swing.JTextField CategorieDesignationField;
+    private javax.swing.JTable CategorieTable;
+    private javax.swing.JButton CategoryAddCat;
+    private javax.swing.JButton CategoryModifyCat;
+    private javax.swing.JButton CategoryRefreshCat;
+    private javax.swing.JButton CategoryRemoveCat;
+    private javax.swing.JPanel CategoryTab;
+    private javax.swing.JTable ClientTable;
+    private javax.swing.JButton ClientsAddClient;
+    private javax.swing.JTextField ClientsEmailField;
+    private javax.swing.JButton ClientsModifyClient;
+    private javax.swing.JTextField ClientsNameField;
+    private javax.swing.JTextField ClientsPhoneField;
+    private javax.swing.JButton ClientsRefresh;
+    private javax.swing.JButton ClientsRemoveClient;
+    private javax.swing.JButton ProductAddProduct;
+    private javax.swing.JButton ProductAddProduct1;
+    private javax.swing.JComboBox<String> ProductCategoryCombo;
+    private javax.swing.JButton ProductModifyProduct;
+    private javax.swing.JButton ProductModifyProduct1;
+    private javax.swing.JSpinner ProductPriceSpinner;
+    private javax.swing.JButton ProductRefresh;
+    private javax.swing.JButton ProductRefresh1;
+    private javax.swing.JButton ProductRemoveProduct;
+    private javax.swing.JButton ProductRemoveProduct1;
+    private javax.swing.JSpinner ProductStockSpinner;
+    private javax.swing.JPanel Produit;
+    private javax.swing.JTextField ProduitDesignationField;
+    private javax.swing.JTextField ProduitDesignationField1;
+    private javax.swing.JTable ProduitTable;
+    private javax.swing.JButton UsersAdd;
+    private javax.swing.JPasswordField UsersPasswordField;
+    private javax.swing.JButton UsersRefresh;
+    private javax.swing.JTable UsersTable;
+    private javax.swing.JTextField UsersUsernameField;
+    private javax.swing.JButton VenteAddProd;
+    private javax.swing.JButton VenteCancel;
+    private javax.swing.JComboBox<String> VenteClientCombo;
+    private javax.swing.JButton VenteConfirm;
+    private javax.swing.JTable VenteProdList;
+    private javax.swing.JComboBox<String> VenteProductCombo;
+    private javax.swing.JSpinner VenteQuantitySpinner;
+    private javax.swing.JButton VenteRemProd;
     private javax.swing.JPanel Ventes;
+    private javax.swing.JTable VentesTable;
+    private javax.swing.JButton VentreRefresh;
     private javax.swing.JPanel bottomleftButtons;
+    private javax.swing.JComboBox<String> jComboBox2;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
+    private javax.swing.JLabel jLabel19;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
+    private javax.swing.JPanel jPanel13;
+    private javax.swing.JPanel jPanel14;
+    private javax.swing.JPanel jPanel15;
+    private javax.swing.JPanel jPanel16;
+    private javax.swing.JPanel jPanel17;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane5;
+    private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane7;
+    private javax.swing.JScrollPane jScrollPane8;
+    private javax.swing.JSpinner jSpinner4;
+    private javax.swing.JSpinner jSpinner5;
     private javax.swing.JTabbedPane jTabbedPane;
     // End of variables declaration//GEN-END:variables
 }
