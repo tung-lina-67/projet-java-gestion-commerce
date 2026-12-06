@@ -293,6 +293,9 @@
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Annuler"/>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="VenteCancelActionPerformed"/>
+                          </Events>
                         </Component>
                         <Component class="javax.swing.JButton" name="VenteConfirm">
                           <Properties>
@@ -573,16 +576,25 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Ajouter"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProductAddProductActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ProductRemoveProduct">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Supprimer"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProductRemoveProductActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ProductModifyProduct">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Modifier"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProductModifyProductActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ProductRefresh">
                       <Properties>
@@ -720,21 +732,33 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Actualiser"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ClientsRefreshActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ClientsModifyClient">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Modifier"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ClientsModifyClientActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ClientsRemoveClient">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Supprimer"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ClientsRemoveClientActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="ClientsAddClient">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Ajouter"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ClientsAddClientActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JLabel" name="jLabel17">
                       <Properties>
@@ -917,16 +941,25 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Ajouter"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CategoryAddCatActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="CategoryRemoveCat">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Supprimer"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CategoryRemoveCatActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="CategoryModifyCat">
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Modifier"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CategoryModifyCatActionPerformed"/>
+                      </Events>
                     </Component>
                     <Component class="javax.swing.JButton" name="CategoryRefreshCat">
                       <Properties>
@@ -1066,6 +1099,9 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="G&#xe9;n&#xe9;rer"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="BilanGenerateActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

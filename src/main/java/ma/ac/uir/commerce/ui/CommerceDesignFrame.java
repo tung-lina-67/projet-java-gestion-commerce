@@ -5,9 +5,7 @@
 package ma.ac.uir.commerce.ui;
 
 import javax.swing.JOptionPane;
-import javax.swing.JPasswordField;
 import javax.swing.JTabbedPane;
-import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -42,24 +40,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         // Init for Clients
         // Init for Bilan mensuel
         initComponents();
-
-        var dbox = new DialogueBox();
-        VentreRefresh.addActionListener(this::VenteRefreshActionPerformed);
-        VenteConfirm.addActionListener(this::VenteConfirmActionPerformed);
-        VenteCancel.addActionListener(this::VenteCancelActionPerformed);
-        CategoryRefreshCat.addActionListener(this::CategoryRefreshCatActionPerformed);
-        CategoryAddCat.addActionListener(this::CategoryAddCatActionPerformed);
-        CategoryModifyCat.addActionListener(this::CategoryModifyCatActionPerformed);
-        CategoryRemoveCat.addActionListener(this::CategoryRemoveCatActionPerformed);
-        ProductRefresh.addActionListener(this::ProductRefreshActionPerformed);
-        ProductAddProduct.addActionListener(this::ProductAddProductActionPerformed);
-        ProductModifyProduct.addActionListener(this::ProductModifyProductActionPerformed);
-        ProductRemoveProduct.addActionListener(this::ProductRemoveProductActionPerformed);
-        ClientsRefresh.addActionListener(this::ClientsRefreshActionPerformed);
-        ClientsAddClient.addActionListener(this::ClientsAddClientActionPerformed);
-        ClientsModifyClient.addActionListener(this::ClientsModifyClientActionPerformed);
-        ClientsRemoveClient.addActionListener(this::ClientsRemoveClientActionPerformed);
-        BilanGenerate.addActionListener(this::BilanGenerateActionPerformed);
     }
 
     /**
@@ -282,6 +262,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         VenteRemProd.getAccessibleContext().setAccessibleName("<html>\nEnlever<br>\nde la liste\n</html");
 
         VenteCancel.setText("Annuler");
+        VenteCancel.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                VenteCancelActionPerformed(evt);
+            }
+        });
 
         VenteConfirm.setText("Ajouter vente");
         VenteConfirm.addActionListener(new java.awt.event.ActionListener() {
@@ -423,10 +408,25 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         jLabel7.setText("Catégorie");
 
         ProductAddProduct.setText("Ajouter");
+        ProductAddProduct.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ProductAddProductActionPerformed(evt);
+            }
+        });
 
         ProductRemoveProduct.setText("Supprimer");
+        ProductRemoveProduct.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ProductRemoveProductActionPerformed(evt);
+            }
+        });
 
         ProductModifyProduct.setText("Modifier");
+        ProductModifyProduct.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ProductModifyProductActionPerformed(evt);
+            }
+        });
 
         ProductRefresh.setText("Actualiser");
         ProductRefresh.addActionListener(new java.awt.event.ActionListener() {
@@ -527,12 +527,32 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         jPanel7.add(jScrollPane8);
 
         ClientsRefresh.setText("Actualiser");
+        ClientsRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ClientsRefreshActionPerformed(evt);
+            }
+        });
 
         ClientsModifyClient.setText("Modifier");
+        ClientsModifyClient.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ClientsModifyClientActionPerformed(evt);
+            }
+        });
 
         ClientsRemoveClient.setText("Supprimer");
+        ClientsRemoveClient.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ClientsRemoveClientActionPerformed(evt);
+            }
+        });
 
         ClientsAddClient.setText("Ajouter");
+        ClientsAddClient.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ClientsAddClientActionPerformed(evt);
+            }
+        });
 
         jLabel17.setText("Email");
 
@@ -646,10 +666,25 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         jScrollPane4.setViewportView(CategorieDescriptionTextArea);
 
         CategoryAddCat.setText("Ajouter");
+        CategoryAddCat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategoryAddCatActionPerformed(evt);
+            }
+        });
 
         CategoryRemoveCat.setText("Supprimer");
+        CategoryRemoveCat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategoryRemoveCatActionPerformed(evt);
+            }
+        });
 
         CategoryModifyCat.setText("Modifier");
+        CategoryModifyCat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategoryModifyCatActionPerformed(evt);
+            }
+        });
 
         CategoryRefreshCat.setText("Actualiser");
         CategoryRefreshCat.addActionListener(new java.awt.event.ActionListener() {
@@ -740,6 +775,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         BilanMonthSpinner.setModel(new javax.swing.SpinnerNumberModel(1, 1, 12, 1));
 
         BilanGenerate.setText("Générer");
+        BilanGenerate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BilanGenerateActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
         jPanel6.setLayout(jPanel6Layout);
@@ -811,7 +851,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_VentesAncestorMoved
 
     private void VenteAddProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteAddProdActionPerformed
-        // TODO add your handling code here:
         try {
             String selectedProd = (String) VenteProductCombo.getSelectedItem();
             int qte = Integer.parseInt(VenteQuantitySpinner.getValue().toString());
@@ -832,7 +871,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_VenteAddProdActionPerformed
 
     private void VenteRemProdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteRemProdActionPerformed
-        // TODO add your handling code here:
         int row = VenteProdList.getSelectedRow();
         if (row == -1) {
             JOptionPane.showMessageDialog(this, "Sélectionnez une ligne dans la liste des produits.");
@@ -854,7 +892,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_UsersRefreshActionPerformed
 
     private void UsersAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsersAddActionPerformed
-        // TODO add your handling code here:
         try {
             String login = UsersUsernameField.getText().trim();
             char[] mdp = UsersPasswordField.getPassword();
@@ -907,8 +944,12 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             for (Object[] row : dao.getProduits()) {
                 ProduitTableModel.addRow(row);
             }
+            ProductCategoryCombo.removeAllItems();
+            for (Object[] cat : dao.getCategories()) {
+                ProductCategoryCombo.addItem(cat[0] + " - " + cat[1]);
+            }
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Erreur chargement produits : " + ex.getMessage());
         }
     }//GEN-LAST:event_ProductRefreshActionPerformed
 
@@ -942,97 +983,14 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_VenteRefreshActionPerformed
 
-    private void VenteCancelActionPerformed(java.awt.event.ActionEvent evt) {
+    private void VenteCancelActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteCancelActionPerformed
         panierVente.clear();
         VenteModeleListProd.setRowCount(0);
         VenteQuantitySpinner.setValue(1);
         JOptionPane.showMessageDialog(this, "Panier annulé.");
-    }
+    }//GEN-LAST:event_VenteCancelActionPerformed
 
-    private void CategoryRefreshCatActionPerformed(
-            java.awt.event.ActionEvent evt) {
-        try {
-            CategoriesTableModel.setRowCount(0);
-            for (Object[] row : dao.getCategories()) {
-                CategoriesTableModel.addRow(row);
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur chargement catégories : " + ex.getMessage());
-        }
-    }
-
-    private void CategoryAddCatActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            String designation = CategorieDesignationField.getText().trim();
-            String description = CategorieDescriptionTextArea.getText().trim();
-            if (designation.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Veuillez saisir une désignation.");
-                return;
-            }
-            dao.ajouterCategorie(designation, description);
-            CategorieDesignationField.setText("");
-            CategorieDescriptionTextArea.setText("");
-            CategoryRefreshCatActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Catégorie ajoutée.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur ajout catégorie : " + ex.getMessage());
-        }
-    }
-
-    private void CategoryModifyCatActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            int row = CategorieTable.getSelectedRow();
-            if (row == -1) {
-                JOptionPane.showMessageDialog(this, "Sélectionnez une catégorie à modifier.");
-                return;
-            }
-            int idCat = Integer.parseInt(CategoriesTableModel.getValueAt(row, 0).toString());
-            String designation = CategorieDesignationField.getText().trim();
-            String description = CategorieDescriptionTextArea.getText().trim();
-            if (designation.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Veuillez saisir une désignation.");
-                return;
-            }
-            dao.modifierCategorie(idCat, designation, description);
-            CategoryRefreshCatActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Catégorie modifiée.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur modification catégorie : " + ex.getMessage());
-        }
-    }
-
-    private void CategoryRemoveCatActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            int row = CategorieTable.getSelectedRow();
-            if (row == -1) {
-                JOptionPane.showMessageDialog(this, "Sélectionnez une catégorie à supprimer.");
-                return;
-            }
-            int idCat = Integer.parseInt(CategoriesTableModel.getValueAt(row, 0).toString());
-            dao.supprimerCategorie(idCat);
-            CategoryRefreshCatActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Catégorie supprimée.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur suppression catégorie : " + ex.getMessage());
-        }
-    }
-
-    private void ProductRefreshActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            ProduitTableModel.setRowCount(0);
-            for (Object[] row : dao.getProduits()) {
-                ProduitTableModel.addRow(row);
-            }
-            ProductCategoryCombo.removeAllItems();
-            for (Object[] cat : dao.getCategories()) {
-                ProductCategoryCombo.addItem(cat[0] + " - " + cat[1]);
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur chargement produits : " + ex.getMessage());
-        }
-    }
-
-    private void ProductAddProductActionPerformed(java.awt.event.ActionEvent evt) {
+    private void ProductAddProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductAddProductActionPerformed
         try {
             String designation = ProduitDesignationField.getText().trim();
             double prix = Double.parseDouble(ProductPriceSpinner.getValue().toString());
@@ -1050,10 +1008,25 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur ajout produit : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_ProductAddProductActionPerformed
 
-    private void ProductModifyProductActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void ProductRemoveProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductRemoveProductActionPerformed
+        try {
+            int row = ProduitTable.getSelectedRow();
+            if (row == -1) {
+                JOptionPane.showMessageDialog(this, "Sélectionnez un produit à supprimer.");
+                return;
+            }
+            int idProd = Integer.parseInt(ProduitTableModel.getValueAt(row, 0).toString());
+            dao.supprimerProduit(idProd);
+            ProductRefreshActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Produit supprimé.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur suppression produit : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_ProductRemoveProductActionPerformed
+
+    private void ProductModifyProductActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductModifyProductActionPerformed
         try {
             int row = ProduitTable.getSelectedRow();
             if (row == -1) {
@@ -1076,37 +1049,9 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur modification produit : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_ProductModifyProductActionPerformed
 
-    private void ProductRemoveProductActionPerformed(
-            java.awt.event.ActionEvent evt) {
-        try {
-            int row = ProduitTable.getSelectedRow();
-            if (row == -1) {
-                JOptionPane.showMessageDialog(this, "Sélectionnez un produit à supprimer.");
-                return;
-            }
-            int idProd = Integer.parseInt(ProduitTableModel.getValueAt(row, 0).toString());
-            dao.supprimerProduit(idProd);
-            ProductRefreshActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Produit supprimé.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur suppression produit : " + ex.getMessage());
-        }
-    }
-
-    private void ClientsRefreshActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            ClientsTableModel.setRowCount(0);
-            for (Object[] row : dao.getClients()) {
-                ClientsTableModel.addRow(row);
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur chargement clients : " + ex.getMessage());
-        }
-    }
-
-    private void ClientsAddClientActionPerformed(java.awt.event.ActionEvent evt) {
+    private void ClientsAddClientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClientsAddClientActionPerformed
         try {
             String nom = ClientsNameField.getText().trim();
             String tel = ClientsPhoneField.getText().trim();
@@ -1124,10 +1069,25 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur ajout client : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_ClientsAddClientActionPerformed
 
-    private void ClientsModifyClientActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void ClientsRemoveClientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClientsRemoveClientActionPerformed
+        try {
+            int row = ClientTable.getSelectedRow();
+            if (row == -1) {
+                JOptionPane.showMessageDialog(this, "Sélectionnez un client à supprimer.");
+                return;
+            }
+            int idClient = Integer.parseInt(ClientsTableModel.getValueAt(row, 0).toString());
+            dao.supprimerClient(idClient);
+            ClientsRefreshActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Client supprimé.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur suppression client : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_ClientsRemoveClientActionPerformed
+
+    private void ClientsModifyClientActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClientsModifyClientActionPerformed
         try {
             int row = ClientTable.getSelectedRow();
             if (row == -1) {
@@ -1148,36 +1108,90 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur modification client : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_ClientsModifyClientActionPerformed
 
-    private void ClientsRemoveClientActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void ClientsRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClientsRefreshActionPerformed
         try {
-            int row = ClientTable.getSelectedRow();
-            if (row == -1) {
-                JOptionPane.showMessageDialog(this, "Sélectionnez un client à supprimer.");
+            ClientsTableModel.setRowCount(0);
+            for (Object[] row : dao.getClients()) {
+                ClientsTableModel.addRow(row);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur chargement clients : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_ClientsRefreshActionPerformed
+
+    private void CategoryAddCatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryAddCatActionPerformed
+        try {
+            String designation = CategorieDesignationField.getText().trim();
+            String description = CategorieDescriptionTextArea.getText().trim();
+            if (designation.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Veuillez saisir une désignation.");
                 return;
             }
-            int idClient = Integer.parseInt(ClientsTableModel.getValueAt(row, 0).toString());
-            dao.supprimerClient(idClient);
-            ClientsRefreshActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Client supprimé.");
+            dao.ajouterCategorie(designation, description);
+            CategorieDesignationField.setText("");
+            CategorieDescriptionTextArea.setText("");
+            CategoryRefreshCatActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Catégorie ajoutée.");
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur suppression client : " + ex.getMessage());
+            JOptionPane.showMessageDialog(this, "Erreur ajout catégorie : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_CategoryAddCatActionPerformed
 
-    private void BilanGenerateActionPerformed(java.awt.event.ActionEvent evt) {
+    private void CategoryRemoveCatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryRemoveCatActionPerformed
+        try {
+            int row = CategorieTable.getSelectedRow();
+            if (row == -1) {
+                JOptionPane.showMessageDialog(this, "Sélectionnez une catégorie à supprimer.");
+                return;
+            }
+            int idCat = Integer.parseInt(CategoriesTableModel.getValueAt(row, 0).toString());
+            dao.supprimerCategorie(idCat);
+            CategoryRefreshCatActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Catégorie supprimée.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur suppression catégorie : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_CategoryRemoveCatActionPerformed
+
+    private void CategoryModifyCatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryModifyCatActionPerformed
+        try {
+            int row = CategorieTable.getSelectedRow();
+            if (row == -1) {
+                JOptionPane.showMessageDialog(this, "Sélectionnez une catégorie à modifier.");
+                return;
+            }
+            int idCat = Integer.parseInt(CategoriesTableModel.getValueAt(row, 0).toString());
+            String designation = CategorieDesignationField.getText().trim();
+            String description = CategorieDescriptionTextArea.getText().trim();
+            if (designation.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Veuillez saisir une désignation.");
+                return;
+            }
+            dao.modifierCategorie(idCat, designation, description);
+            CategoryRefreshCatActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Catégorie modifiée.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur modification catégorie : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_CategoryModifyCatActionPerformed
+
+    private void BilanGenerateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BilanGenerateActionPerformed
         try {
             int month = Integer.parseInt(BilanMonthSpinner.getValue().toString());
             Object yearVal = BilanYearSpinner.getValue();
             int year;
-            if (yearVal instanceof java.util.Date) {
+            if (yearVal instanceof java.util.Date date) {
                 java.util.Calendar cal = java.util.Calendar.getInstance();
-                cal.setTime((java.util.Date) yearVal);
+                cal.setTime(date);
                 year = cal.get(java.util.Calendar.YEAR);
             } else {
-                year = Integer.parseInt(yearVal.toString());
+                if (yearVal != null) {
+                    year = Integer.parseInt(yearVal.toString());
+                } else {
+                    throw new IllegalArgumentException("Veillez saisir une année valide");
+                }
             }
             BilanTableModel.setRowCount(0);
             for (Object[] row : dao.getBilanMensuel(year, month)) {
@@ -1186,7 +1200,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur génération bilan : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_BilanGenerateActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1204,15 +1218,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
                     break;
                 }
             }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(CommerceDesignFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(CommerceDesignFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(CommerceDesignFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
+        } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | javax.swing.UnsupportedLookAndFeelException ex) {
             java.util.logging.Logger.getLogger(CommerceDesignFrame.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
+        //</editor-fold>
+        
         //</editor-fold>
 
         /* Create and display the form */
