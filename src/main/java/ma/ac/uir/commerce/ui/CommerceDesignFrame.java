@@ -4,8 +4,11 @@
  */
 package ma.ac.uir.commerce.ui;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
+import javax.swing.Timer;
 import javax.swing.table.DefaultTableModel;
 
 /**
@@ -33,11 +36,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
 
         // Init for Utilisateurs
         this.UserTableModel = new DefaultTableModel(new String[]{"ID", "Date", "ID Client", "Total"}, 0);
-
-        // Init for Catégories
-        // Init for Produits
-        // Init for Clients
-        // Init for Bilan mensuel
         initComponents();
     }
 
@@ -845,7 +843,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void VentesAncestorMoved(javax.swing.event.AncestorEvent evt) {//GEN-FIRST:event_VentesAncestorMoved
-        // TODO add your handling code here:
         VenteRefreshActionPerformed(null);
     }//GEN-LAST:event_VentesAncestorMoved
 
@@ -909,17 +906,14 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_UsersAddActionPerformed
 
     private void CategorieDesignationFieldActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategorieDesignationFieldActionPerformed
-        // TODO add your handling code here:
         CategorieDescriptionTextArea.requestFocusInWindow();
     }//GEN-LAST:event_CategorieDesignationFieldActionPerformed
 
     private void VenteClientComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteClientComboActionPerformed
-        // TODO add your handling code here:
         // Client selection is read directly in VenteConfirmActionPerformed via VenteClientCombo.getSelectedItem()
     }//GEN-LAST:event_VenteClientComboActionPerformed
 
     private void VenteConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteConfirmActionPerformed
-        // TODO add your handling code here:
         try {
             String selectedClient = (String) VenteClientCombo.getSelectedItem();
             if (selectedClient == null || panierVente.isEmpty()) {
@@ -1230,6 +1224,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         });
     }
 
+    private Timer timer;
     final DefaultTableModel modeleVentes;
     final DefaultTableModel VenteModeleListProd;
     final DefaultTableModel UserTableModel;
