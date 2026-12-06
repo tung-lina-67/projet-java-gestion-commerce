@@ -1,14 +1,15 @@
 package ma.ac.uir.commerce;
 
-import ma.ac.uir.commerce.ui.CommerceFrame;
 import javax.swing.SwingUtilities;
+import ma.ac.uir.commerce.ui.CommerceDesignFrame;
 
 public class Main {
     public static void main(String[] args) {
         SwingUtilities.invokeLater(new Runnable() {
+            @Override
             public void run() {
                 try {
-                    CommerceFrame fenetre = new CommerceFrame();
+                    CommerceDesignFrame fenetre = new CommerceDesignFrame();
                     fenetre.setVisible(true);
                 } catch (Exception e) {
                     e.printStackTrace();
