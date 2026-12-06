@@ -255,6 +255,9 @@
                           <Properties>
                             <Property name="text" type="java.lang.String" value="Rafr&#xe9;chire list de ventes"/>
                           </Properties>
+                          <Events>
+                            <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="VenteRefreshActionPerformed"/>
+                          </Events>
                         </Component>
                       </SubComponents>
                     </Container>
@@ -585,6 +588,9 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Actualiser"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="ProductRefreshActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>
@@ -926,6 +932,9 @@
                       <Properties>
                         <Property name="text" type="java.lang.String" value="Actualiser"/>
                       </Properties>
+                      <Events>
+                        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="CategoryRefreshCatActionPerformed"/>
+                      </Events>
                     </Component>
                   </SubComponents>
                 </Container>

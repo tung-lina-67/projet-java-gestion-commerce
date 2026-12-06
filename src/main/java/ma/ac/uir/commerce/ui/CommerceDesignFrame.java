@@ -217,6 +217,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         });
 
         VentreRefresh.setText("Rafréchire list de ventes");
+        VentreRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                VenteRefreshActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
         jPanel3.setLayout(jPanel3Layout);
@@ -424,6 +429,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         ProductModifyProduct.setText("Modifier");
 
         ProductRefresh.setText("Actualiser");
+        ProductRefresh.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                ProductRefreshActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
         jPanel13.setLayout(jPanel13Layout);
@@ -642,6 +652,11 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         CategoryModifyCat.setText("Modifier");
 
         CategoryRefreshCat.setText("Actualiser");
+        CategoryRefreshCat.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                CategoryRefreshCatActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
         jPanel15.setLayout(jPanel15Layout);
@@ -828,7 +843,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_VenteRemProdActionPerformed
 
     private void UsersRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_UsersRefreshActionPerformed
-        // TODO add your handling code here:
         try {
             UserTableModel.setRowCount(0);
             for (Object[] row : dao.getUtilisateurs()) {
@@ -886,7 +900,30 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(this, "Erreur validation vente : " + ex.getMessage());
         }
     }//GEN-LAST:event_VenteConfirmActionPerformed
-    private void VenteRefreshActionPerformed(java.awt.event.ActionEvent evt) {
+
+    private void ProductRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ProductRefreshActionPerformed
+        try {
+            ProduitTableModel.setRowCount(0);
+            for (Object[] row : dao.getProduits()) {
+                ProduitTableModel.addRow(row);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_ProductRefreshActionPerformed
+
+    private void CategoryRefreshCatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryRefreshCatActionPerformed
+        try {
+            ClientsTableModel.setRowCount(0);
+            for (Object[] row : dao.getClients()) {
+                ClientsTableModel.addRow(row);
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());
+        }
+    }//GEN-LAST:event_CategoryRefreshCatActionPerformed
+
+    private void VenteRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteRefreshActionPerformed
         try {
             modeleVentes.setRowCount(0);
             for (Object[] row : dao.getVentes()) {
@@ -903,7 +940,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());
         }
-    }
+    }//GEN-LAST:event_VenteRefreshActionPerformed
 
     private void VenteCancelActionPerformed(java.awt.event.ActionEvent evt) {
         panierVente.clear();
