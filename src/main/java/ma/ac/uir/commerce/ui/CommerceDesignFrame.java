@@ -870,6 +870,21 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
 
     private void VenteConfirmActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VenteConfirmActionPerformed
         // TODO add your handling code here:
+        try {
+            String selectedClient = (String) VenteClientCombo.getSelectedItem();
+            if (selectedClient == null || panierVente.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Sélectionnez un client et ajoutez au moins un produit.");
+                return;
+            }
+            int idClient = Integer.parseInt(selectedClient.split(" - ")[0].trim());
+            dao.enregistrerVente(idClient, panierVente);
+            panierVente.clear();
+            VenteModeleListProd.setRowCount(0);
+            VentreRefreshActionPerformed(evt);
+            JOptionPane.showMessageDialog(this, "Vente enregistrée avec succès.");
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "Erreur validation vente : " + ex.getMessage());
+        }
     }//GEN-LAST:event_VenteConfirmActionPerformed
     private void VentreRefreshActionPerformed(java.awt.event.ActionEvent evt) {
         try {
@@ -887,24 +902,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             }
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());
-        }
-    }
-
-    private void VenteConfirmActionPerformed(java.awt.event.ActionEvent evt) {
-        try {
-            String selectedClient = (String) VenteClientCombo.getSelectedItem();
-            if (selectedClient == null || panierVente.isEmpty()) {
-                JOptionPane.showMessageDialog(this, "Sélectionnez un client et ajoutez au moins un produit.");
-                return;
-            }
-            int idClient = Integer.parseInt(selectedClient.split(" - ")[0].trim());
-            dao.enregistrerVente(idClient, panierVente);
-            panierVente.clear();
-            VenteModeleListProd.setRowCount(0);
-            VentreRefreshActionPerformed(evt);
-            JOptionPane.showMessageDialog(this, "Vente enregistrée avec succès.");
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur validation vente : " + ex.getMessage());
         }
     }
 
