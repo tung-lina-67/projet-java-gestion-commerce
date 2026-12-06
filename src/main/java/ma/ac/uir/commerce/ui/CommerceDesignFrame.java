@@ -22,7 +22,6 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
         this.modeleVentes = new DefaultTableModel(new String[]{"ID", "Date", "ID Client", "Total"}, 0);
         this.VenteModeleListProd = new DefaultTableModel(new String[]{"ID", "Nom Prod", "Quant", "Prix"}, 0);
         this.jTabbedPane = new JTabbedPane();
-        this.Ventes = new Ventes();
         // Init for Catégorie
         this.CategoriesTableModel = new DefaultTableModel(new String[]{"ID", "Désignation", "Description"}, 0);
         //Init Produit
