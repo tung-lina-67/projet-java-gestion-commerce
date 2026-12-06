@@ -9,6 +9,7 @@ import java.util.LinkedList;
 public class CommerceDAO {
 
     public static class ItemVente {
+
         public int idProduit;
         public int quantite;
 
@@ -112,7 +113,8 @@ public class CommerceDAO {
         return liste;
     }
 
-    public void ajouterProduit(String designation, double prix, int stock, int idCategorie) throws Exception {
+    public void ajouterProduit(String designation, double prix, int stock,
+            int idCategorie) throws Exception {
         Connection conn = DB.getConnection();
         PreparedStatement ps = conn.prepareStatement("INSERT INTO produit(designation, prix_unitaire, quantite_stock, categorie_id) VALUES(?, ?, ?, ?)");
         ps.setString(1, designation);
@@ -123,7 +125,8 @@ public class CommerceDAO {
         ps.close();
     }
 
-    public void modifierProduit(int id, String designation, double prix, int stock, int idCategorie) throws Exception {
+    public void modifierProduit(int id, String designation, double prix,
+            int stock, int idCategorie) throws Exception {
         Connection conn = DB.getConnection();
         PreparedStatement ps = conn.prepareStatement("UPDATE produit SET designation=?, prix_unitaire=?, quantite_stock=?, categorie_id=? WHERE id=?");
         ps.setString(1, designation);
@@ -315,10 +318,10 @@ public class CommerceDAO {
         ps.close();
 
         PreparedStatement psTop = conn.prepareStatement(
-            "SELECT p.designation, SUM(l.quantite) AS qte " +
-            "FROM ligne_vente l JOIN produit p ON p.id = l.produit_id JOIN vente v ON v.id = l.vente_id " +
-            "WHERE v.date_vente >= ? AND v.date_vente < ? " +
-            "GROUP BY p.id, p.designation ORDER BY qte DESC LIMIT 5"
+                "SELECT p.designation, SUM(l.quantite) AS qte "
+                + "FROM ligne_vente l JOIN produit p ON p.id = l.produit_id JOIN vente v ON v.id = l.vente_id "
+                + "WHERE v.date_vente >= ? AND v.date_vente < ? "
+                + "GROUP BY p.id, p.designation ORDER BY qte DESC LIMIT 5"
         );
         psTop.setTimestamp(1, Timestamp.valueOf(debut.atStartOfDay()));
         psTop.setTimestamp(2, Timestamp.valueOf(debut.plusMonths(1).atStartOfDay()));
