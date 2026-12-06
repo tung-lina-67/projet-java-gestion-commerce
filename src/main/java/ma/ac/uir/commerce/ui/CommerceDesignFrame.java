@@ -939,7 +939,7 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
             }
             ProductCategoryCombo.removeAllItems();
             for (Object[] cat : dao.getCategories()) {
-                ProductCategoryCombo.addItem(cat[0] + " - " + cat[1]);
+                ProductCategoryCombo.addItem(cat[0] + " - " + cat[1] + " - " + cat[2]);
             }
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur chargement produits : " + ex.getMessage());
