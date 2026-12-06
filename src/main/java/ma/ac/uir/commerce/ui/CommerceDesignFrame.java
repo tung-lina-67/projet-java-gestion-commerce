@@ -948,9 +948,9 @@ public class CommerceDesignFrame extends javax.swing.JFrame {
 
     private void CategoryRefreshCatActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_CategoryRefreshCatActionPerformed
         try {
-            ClientsTableModel.setRowCount(0);
+            CategoriesTableModel.setRowCount(0);
             for (Object[] row : dao.getCategories()) {
-                ClientsTableModel.addRow(row);
+                CategoriesTableModel.addRow(row);
             }
         } catch (Exception ex) {
             JOptionPane.showMessageDialog(this, "Erreur chargement ventes : " + ex.getMessage());

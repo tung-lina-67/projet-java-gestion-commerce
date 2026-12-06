@@ -103,7 +103,7 @@ public class CommerceDAO {
     public LinkedList<Object[]> getCategories() throws Exception {
         LinkedList<Object[]> liste = new LinkedList<Object[]>();
         Connection conn = DB.getConnection();
-        PreparedStatement ps = conn.prepareStatement("SELECT id, designation, description FROM categorie ORDER BY id");
+        PreparedStatement ps = conn.prepareStatement("SELECT * FROM categorie ORDER BY id");
         ResultSet rs = ps.executeQuery();
         while (rs.next()) {
             liste.add(new Object[]{rs.getInt("id"), rs.getString("designation"), rs.getString("description")});
